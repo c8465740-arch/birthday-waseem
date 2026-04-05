@@ -1,0 +1,153 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #f8cdda, #c5e1ff);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+.balloon {
+  position: fixed;
+  top: -50px;
+  font-size: 40px;
+  animation: floatUp 6s infinite;
+}
+
+.balloon:nth-child(2) { animation-delay: 1s; }
+.balloon:nth-child(3) { animation-delay: 2s; }
+.balloon:nth-child(4) { animation-delay: 3s; }
+.balloon:nth-child(5) { animation-delay: 4s; }
+.balloon:nth-child(6) { animation-delay: 5s; }
+
+@keyframes floatUp {
+  0%   { top: 110%; opacity: 1; }
+  100% { top: -10%; opacity: 0; }
+}
+
+.card {
+  background: white;
+  border-radius: 30px;
+  padding: 40px;
+  text-align: center;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  animation: popIn 0.8s ease;
+}
+
+@keyframes popIn {
+  0%   { transform: scale(0); }
+  70%  { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+h1 {
+  font-size: 28px;
+  color: #e63980;
+  margin-bottom: 20px;
+}
+
+/* ✅ Square photo */
+.photo-container {
+  width: 200px;
+  height: 200px;
+  border-radius: 15px;
+  overflow: hidden;
+  margin: 0 auto 20px auto;
+  border: 5px solid #e63980;
+  box-shadow: 0 5px 20px rgba(230,57,128,0.3);
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+h2 {
+  font-size: 24px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+/* ✅ Naya dil */
+.small-heart {
+  background: #ffe0f0;
+  color: #e63980;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 10px 20px;
+  border-radius: 50px;
+  display: inline-block;
+  margin-bottom: 15px;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.05); }
+}
+
+.subtitle {
+  color: #888;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+.cake {
+  font-size: 80px;
+  cursor: pointer;
+  display: inline-block;
+  animation: bounce 1s infinite;
+}
+
+.cake:hover {
+  transform: scale(1.2);
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+.message {
+  display: none;
+  margin-top: 25px;
+  background: linear-gradient(135deg, #ffe0f0, #e0f0ff);
+  border-radius: 20px;
+  padding: 25px;
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.message p {
+  font-size: 16px;
+  line-height: 2;
+  color: #444;
+}
+
+.heart {
+  position: fixed;
+  font-size: 25px;
+  animation: heartFloat 3s ease forwards;
+  pointer-events: none;
+  z-index: 999;
+}
+
+@keyframes heartFloat {
+  0%   { transform: translateY(0);      opacity: 1; }
+  100% { transform: translateY(-300px); opacity: 0; }
+}
